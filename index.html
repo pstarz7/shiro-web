@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiro - Your Personal Desk Companion</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Swiper.js (Gallery) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- GSAP (Animation) & ScrollTrigger Plugin -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "punch-red": {
+                            "50": "#fce8ea",
+                            "100": "#f9d2d5",
+                            "200": "#f4a4ab",
+                            "300": "#ee7781",
+                            "400": "#e94957",
+                            "500": "#e31c2d",
+                            "600": "#b61624",
+                            "700": "#88111b",
+                            "800": "#5b0b12",
+                            "900": "#2d0609",
+                            "950": "#200406"
+                        },
+                        "honeydew": {
+                            "50": "#eff9eb",
+                            "100": "#def4d7",
+                            "200": "#bee8b0",
+                            "300": "#9ddd88",
+                            "400": "#7dd161",
+                            "500": "#5cc639",
+                            "600": "#4a9e2e",
+                            "700": "#377722",
+                            "800": "#254f17",
+                            "900": "#12280b",
+                            "950": "#0d1c08"
+                        },
+                        "frosted-blue": {
+                            "50": "#edf7f8",
+                            "100": "#dbf0f0",
+                            "200": "#b6e0e2",
+                            "300": "#92d1d3",
+                            "400": "#6dc2c5",
+                            "500": "#49b3b6",
+                            "600": "#3a8f92",
+                            "700": "#2c6b6d",
+                            "800": "#1d4749",
+                            "900": "#0f2424",
+                            "950": "#0a191a"
+                        },
+                        "cerulean": {
+                            "50": "#edf3f7",
+                            "100": "#dce8ef",
+                            "200": "#b8d1e0",
+                            "300": "#95b9d0",
+                            "400": "#71a2c1",
+                            "500": "#4e8bb1",
+                            "600": "#3e6f8e",
+                            "700": "#2f536a",
+                            "800": "#1f3847",
+                            "900": "#101c23",
+                            "950": "#0b1319"
+                        },
+                        "oxford-navy": {
+                            "50": "#ecf1f9",
+                            "100": "#d9e3f2",
+                            "200": "#b3c8e6",
+                            "300": "#8cacd9",
+                            "400": "#6690cc",
+                            "500": "#4075bf",
+                            "600": "#335d99",
+                            "700": "#264673",
+                            "800": "#192f4d",
+                            "900": "#0d1726",
+                            "950": "#09101b"
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+        /* Using a clean system font stack like Apple's */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom Swiper Styles */
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #0d1726;
+            /* oxford-navy-900 */
+            background-color: rgba(255, 255, 255, 0.7);
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            backdrop-filter: blur(4px);
+        }
+
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: #0d1726;
+            /* oxford-navy-900 */
+        }
+
+        /* Simple Blinking Eye Animation */
+        @keyframes blink {
+
+            0%,
+            90%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            95% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        .shiro-eye {
+            animation: blink 4s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-oxford-navy-900 overflow-x-hidden">
+
+    <!-- 
+      ========================================
+      Header Navigation
+      ========================================
+    -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300" id="header">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-oxford-navy-900">Shiro</a>
+            <a href="https://my-new-portfolio-3sq7.vercel.app/Pages/about.html"
+                class="bg-oxford-navy-900 text-white px-5 py-2 rounded-full font-medium text-sm hover:bg-oxford-navy-700 transition-colors">
+                About me
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 
+          ========================================
+          1. Hero Section
+          ========================================
+        -->
+        <section
+            class="min-h-screen h-[100vh] w-full flex flex-col justify-center text-center pt-20 px-6 overflow-hidden">
+            <div class="hero-content space-y-4">
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-oxford-navy-950">
+                    Meet Shiro.
+                </h1>
+                <p class="text-xl md:text-2xl text-oxford-navy-700 max-w-2xl mx-auto">
+                    A cute, smart, and friendly personal robot to brighten your desk and your day.
+                </p>
+                <div class="pt-4">
+                    <a href="#journey"
+                        class="bg-punch-red-500 text-white px-7 py-3 rounded-full font-semibold text-lg hover:bg-punch-red-600 transition-colors">
+                        See the Journey
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="hero-image w-full max-w-4xl mx-auto mt-12 md:mt-16">
+                <img src="/shiro main.png" alt="High-quality render of Shiro the robot"
+                    class="w-full h-auto object-cover rounded-2xl">
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="hero-scroll absolute bottom-10 left-1/2 -translate-x-1/2 opacity-60">
+                <div class="w-6 h-10 border-2 border-oxford-navy-900 rounded-full p-1">
+                    <div class="w-full h-2 bg-oxford-navy-900 rounded-full animate-bounce"
+                        style="animation-duration: 1.5s;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          2. About Shiro
+          ========================================
+        -->
+        <section class="py-24 md:py-40 bg-oxford-navy-50 overflow-hidden">
+            <div class="container mx-auto px-6 max-w-4xl text-center">
+                <div class="about-content">
+                    <!-- Shiro Blinking Animation -->
+                    <div class="w-24 h-12 bg-oxford-navy-900 rounded-t-full rounded-b-lg mx-auto overflow-hidden relative"
+                        aria-hidden="true">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="shiro-eye w-16 h-8 bg-white rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mt-8 text-oxford-navy-950">
+                        A small friend with a big heart.
+                    </h2>
+                    <p class="text-lg md:text-xl text-oxford-navy-700 mt-6 max-w-3xl mx-auto">
+                        Shiro started as a simple idea: what if your desk companion could be more than just a smart
+                        speaker? What if it could show emotion, share your day, and help you focus, all while being
+                        incredibly cute? Shiro is our answer.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          3. The Journey of Shiro
+          ========================================
+        -->
+        <section id="journey" class="py-24 md:py-40 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-20 md:mb-32">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-oxford-navy-950">
+                        From Idea to Prototype
+                    </h2>
+                    <p class="text-lg md:text-xl text-oxford-navy-700 mt-6">
+                        Shiro's journey has been one of passion, code, and a lot of trial and error. Here's how it all
+                        came together, one phase at a time.
+                    </p>
+                </div>
+
+                <!-- Phase 1: Simulation -->
+                <div class="journey-phase grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center min-h-[70vh]">
+                    <div class="phase-visual rounded-2xl overflow-hidden shadow-xl bg-oxford-navy-100">
+                        <video class="w-full h-auto object-cover" autoplay loop muted playsinline>
+                            <source src="/phase1.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="phase-text">
+                        <span class="text-punch-red-500 font-semibold">Phase 01</span>
+                        <h3 class="text-3xl md:text-4xl font-bold mt-2 mb-4 text-oxford-navy-950">Simulation in Wokwi
+                        </h3>
+                        <p class="text-lg text-oxford-navy-700 mb-6">
+                            It all began as code. Before any hardware, Shiro's first "heartbeat" was in a Wokwi
+                            simulation, testing basic logic and eye movements.
+                        </p>
+                        <ul class="list-disc list-inside text-oxford-navy-700 space-y-2">
+                            <li>Idea validation and concept testing</li>
+                            <li>Basic I/O and logic flow</li>
+                            <li>First test of eye animation code</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 2: Arduino Build -->
+                <div
+                    class="journey-phase grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center min-h-[70vh] mt-24 md:mt-40">
+                    <div class="phase-text md:order-last">
+                        <span class="text-punch-red-500 font-semibold">Phase 02</span>
+                        <h3 class="text-3xl md:text-4xl font-bold mt-2 mb-4 text-oxford-navy-950">Arduino & Basic Eyes
+                        </h3>
+                        <p class="text-lg text-oxford-navy-700 mb-6">
+                            The first physical prototype! We moved the code to an Arduino and added an OLED screen.
+                            Shiro could finally "blink" in the real world.
+                        </p>
+                        <ul class="list-disc list-inside text-oxford-navy-700 space-y-2">
+                            <li>First working hardware prototype</li>
+                            <li>OLED screen integration</li>
+                            <li>Simple, programmed eye expressions</li>
+                        </ul>
+                    </div>
+                    <div class="phase-visual rounded-2xl overflow-hidden shadow-xl bg-oxford-navy-100">
+                        <video class="w-full h-auto object-cover" autoplay loop muted playsinline>
+                            <source src="/phase2.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+
+                <!-- Phase 3: ESP32 Shift -->
+                <div
+                    class="journey-phase grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center min-h-[70vh] mt-24 md:mt-40">
+                    <div class="phase-visual rounded-2xl overflow-hidden shadow-xl bg-oxford-navy-100">
+                        <video class="w-full h-auto object-cover" autoplay loop muted playsinline>
+                            <source src="/phase3.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="phase-text">
+                        <span class="text-punch-red-500 font-semibold">Phase 03</span>
+                        <h3 class="text-3xl md:text-4xl font-bold mt-2 mb-4 text-oxford-navy-950">ESP32 & Notification
+                            Sync</h3>
+                        <p class="text-lg text-oxford-navy-700 mb-6">
+                            Shiro got a brain upgrade. Moving to the ESP32 allowed for WiFi, Bluetooth, and much
+                            smoother "Deasi Mochi" style animations. This is when Shiro connected to the Chronos app for
+                            real-time notifications.
+                        </p>
+                        <ul class="list-disc list-inside text-oxford-navy-700 space-y-2">
+                            <li>Upgraded to ESP32 for more power</li>
+                            <li>Fluid, dynamic eye animations</li>
+                            <li>First sync with Chronos app</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 4: New UI & Touch -->
+                <div
+                    class="journey-phase grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center min-h-[70vh] mt-24 md:mt-40">
+                    <div class="phase-text md:order-last">
+                        <span class="text-punch-red-500 font-semibold">Phase 04</span>
+                        <h3 class="text-3xl md:text-4xl font-bold mt-2 mb-4 text-oxford-navy-950">UI & Touch Interaction
+                        </h3>
+                        <p class="text-lg text-oxford-navy-700 mb-6">
+                            Shiro needed to do more than just look cute. We designed a clean UI for notifications,
+                            navigation, and time. A touch sensor was added for direct interaction.
+                        </p>
+                        <ul class="list-disc list-inside text-oxford-navy-700 space-y-2">
+                            <li>Clean UI for Time, Nav, and Notifications</li>
+                            <li>Touch sensor integration (TTP223)</li>
+                            <li>Gesture-based interaction logic</li>
+                        </ul>
+                    </div>
+                    <div class="phase-visual rounded-2xl overflow-hidden shadow-xl bg-oxford-navy-100">
+                        <video class="w-full h-auto object-cover" autoplay loop muted playsinline>
+                            <source src="/phase4.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+
+                <!-- Phase 5: First Body -->
+                <div
+                    class="journey-phase grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center min-h-[70vh] mt-24 md:mt-40">
+                    <div class="phase-visual rounded-2xl overflow-hidden shadow-xl bg-oxford-navy-100">
+                        <video class="w-full h-auto object-cover" controls playsinline>
+                            <source src="/phase5.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="phase-text">
+                        <span class="text-punch-red-500 font-semibold">Phase 05</span>
+                        <h3 class="text-3xl md:text-4xl font-bold mt-2 mb-4 text-oxford-navy-950">First Physical Body
+                        </h3>
+                        <p class="text-lg text-oxford-navy-700 mb-6">
+                            With the electronics finalized, it was time to give Shiro a home. The first body was built
+                            from sunboard—a simple, effective, and easily modifiable design to house all the components.
+                        </p>
+                        <ul class="list-disc list-inside text-oxford-navy-700 space-y-2">
+                            <li>Designed and cut sunboard (foam board)</li>
+                            <li>Housed all components (ESP32, OLED, battery)</li>
+                            <li>First fully contained, working prototype</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          4. Shiro Features
+          ========================================
+        -->
+        <section class="py-24 md:py-40 bg-oxford-navy-50 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16 md:mb-24">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-oxford-navy-950">
+                        Small Bot, Big Personality.
+                    </h2>
+                    <p class="text-lg md:text-xl text-oxford-navy-700 mt-6">
+                        Shiro is designed to be a helpful and delightful part of your workspace.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature Card -->
+                    <div
+                        class="feature-card bg-white p-8 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-[1.03]">
+                        <!-- Icon Placeholder -->
+                        <svg class="w-10 h-10 text-punch-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                            </path>
+                        </svg>
+                        <h3 class="text-2xl font-semibold mt-4 mb-2 text-oxford-navy-950">Cute Personality</h3>
+                        <p class="text-oxford-navy-700">Shiro reacts to your day with a range of dynamic eye animations.
+                        </p>
+                    </div>
+
+                    <!-- Feature Card -->
+                    <div
+                        class="feature-card bg-white p-8 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-[1.03]">
+                        <svg class="w-10 h-10 text-punch-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                            </path>
+                        </svg>
+                        <h3 class="text-2xl font-semibold mt-4 mb-2 text-oxford-navy-950">Dynamic Eye Animations</h3>
+                        <p class="text-oxford-navy-700">Fluid, Mochi-style animations give Shiro a life-like and
+                            expressive
+                            face.</p>
+                    </div>
+
+                    <!-- Feature Card -->
+                    <div
+                        class="feature-card bg-white p-8 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-[1.03]">
+                        <svg class="w-10 h-10 text-punch-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                        <h3 class="text-2xl font-semibold mt-4 mb-2 text-oxford-navy-950">Chronos App Sync</h3>
+                        <p class="text-oxford-navy-700">Get notifications, navigation prompts, and reminders right on
+                            your
+                            desk.</p>
+                    </div>
+
+                    <!-- Feature Card -->
+                    <div
+                        class="feature-card bg-white p-8 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-[1.03]">
+                        <svg class="w-10 h-10 text-punch-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                        <h3 class="text-2xl font-semibold mt-4 mb-2 text-oxford-navy-950">Touch Interaction</h3>
+                        <p class="text-oxford-navy-700">A simple touch sensor lets you cycle through modes or react to
+                            notifications.</p>
+                    </div>
+
+                    <!-- Feature Card -->
+                    <div
+                        class="feature-card bg-white p-8 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-[1.03]">
+                        <svg class="w-10 h-10 text-punch-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                            </path>
+                        </svg>
+                        <h3 class="text-2xl font-semibold mt-4 mb-2 text-oxford-navy-950">Easy to Build</h3>
+                        <p class="text-oxford-navy-700">Built with common components and open-source code.</p>
+                    </div>
+
+                    <!-- Feature Card -->
+                    <div
+                        class="feature-card bg-white p-8 rounded-2xl shadow-lg transition-transform duration-300 hover:scale-[1.03]">
+                        <svg class="w-10 h-10 text-punch-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 9l3-3m0 0l3 3m-3-3v12m0 0l-3 3m3-3l3 3"></path>
+                        </svg>
+                        <h3 class="text-2xl font-semibold mt-4 mb-2 text-oxford-navy-950">Upcoming Upgrades</h3>
+                        <p class="text-oxford-navy-700">New face animations, voice commands, and a 3D printed body are
+                            next!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          5. Circuit Diagrams and Code
+          ========================================
+        -->
+        <section class="py-24 md:py-40 overflow-hidden">
+            <div class="container mx-auto px-6">
+
+                <!-- NEW: Web Note Bar -->
+                <div
+                    class="web-note-bar bg-honeydew-50 border border-honeydew-200 rounded-2xl p-6 md:p-8 mb-16 md:mb-24">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <svg class="w-12 h-12 text-honeydew-700 mb-4 md:mb-0 md:mr-6 flex-shrink-0" fill="none"
+                            stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z">
+                            </path>
+                        </svg>
+                        <p class="text-lg text-honeydew-900 text-center md:text-left">
+                            <strong>A quick note:</strong> If you have an <strong>ESP32 C3</strong> microcontroller, I
+                            highly suggest you
+                            make this robot with <a href="https://themochi.huykhong.com/" target="_blank"
+                                rel="noopener noreferrer"
+                                class="font-bold text-honeydew-950 underline hover:text-honeydew-700">this huykhong
+                                firmware</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Existing Section Content -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
+                    <div class="circuit-text">
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-oxford-navy-950">
+                            Build your own Shiro.
+                        </h2>
+                        <p class="text-lg md:text-xl text-oxford-navy-700 mt-6 mb-8">
+                            Shiro is an open-source project. We invite you to build, modify, and improve it. Download
+                            the circuit diagrams and the latest code to get started.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="/SHIRO - robot diagram.png" download="/SHIRO - robot diagram.png"
+                                class="inline-block text-center bg-oxford-navy-900 text-white px-8 py-3 rounded-full font-semibold hover:bg-oxford-navy-700 transition-colors">
+                                Download Diagram
+                            </a>
+                            <a href="https://github.com/pstarz7/Shiro-Firmware-v1" target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-block text-center bg-punch-red-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-punch-red-600 transition-colors">
+                                Get Firmware
+                            </a>
+                        </div>
+                    </div>
+                    <div class="circuit-visual bg-oxford-navy-50 p-8 rounded-2xl shadow-lg">
+                        <img src="/SHIRO - robot diagram.png" alt="Shiro circuit diagram"
+                            class="w-full h-auto rounded-lg">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          6. Swiper Based Gallery
+          ========================================
+        -->
+        <section class="py-24 md:py-40 bg-oxford-navy-50 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-oxford-navy-950">
+                        From Sketch to Life
+                    </h2>
+                    <p class="text-lg md:text-xl text-oxford-navy-700 mt-6">
+                        A few glimpses into the design and build process.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Swiper needs a fixed container size to work well, or needs to be in a container -->
+            <div class="container mx-auto px-6">
+                <div class="swiper w-full h-auto rounded-2xl">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/1.jpg" alt="3D Render of Shiro" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/6.jpg" alt="Early concept sketch" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/gui.jpg" alt="Shiro GUI" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/3.jpg" alt="Shiro UI Preview" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/4.jpg" alt="Sunboard prototype build photo" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/8.jpg" alt="Image 8" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/9.jpg" alt="Image 9" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/10.jpg" alt="Image 10" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/11.jpg" alt="Image 11" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/12.jpg" alt="Image 12" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/13.jpg" alt="Image 13" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/14.jpg" alt="Image 14" class="w-full h-full object-cover">
+                        </div>
+                        <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/15.jpg" alt="Image 15" class="w-full h-full object-cover">
+                        </div>
+                         <div class="swiper-slide bg-white shadow-xl rounded-2xl overflow-hidden">
+                            <img src="/7.jpg" alt="Early Arduino wiring" class="w-full h-full object-cover">
+                        </div>
+
+
+                    </div>
+                    <!-- Add Pagination -->
+                    <div class="swiper-pagination mt-8 relative !bottom-auto"></div>
+
+                    <!-- Add Navigation -->
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div> <!-- Fixed typo here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          7. Roadmap
+          ========================================
+        -->
+        <section class="py-24 md:py-40 overflow-hidden">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center max-w-3xl mx-auto mb-16 md:mb-24">
+                    <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-oxford-navy-950">
+                        The Journey Continues
+                    </h2>
+                    <p class="text-lg md:text-xl text-oxford-navy-700 mt-6">
+                        Shiro is always learning new tricks. Here's what's coming up next.
+                    </p>
+                </div>
+
+                <div class="roadmap-timeline relative">
+                    <!-- Timeline Line -->
+                    <div
+                        class="absolute left-3 md:left-1/2 top-0 h-full w-0.5 bg-oxford-navy-200 -z-10 -translate-x-1/2">
+                    </div>
+
+                    <!-- Roadmap Item 1 -->
+                    <div class="roadmap-item flex md:grid md:grid-cols-2 gap-8 mb-12">
+                        <div class="flex-shrink-0 md:flex md:justify-end"> <!-- Fixed typo here -->
+                            <span
+                                class="inline-block px-4 py-1 bg-punch-red-100 text-punch-red-700 rounded-full font-semibold text-sm">Next
+                                Up</span>
+                        </div>
+                        <div
+                            class="pl-8 md:pl-0 md:pr-8 relative md:text-left border-l-2 border-punch-red-500 md:border-none">
+                            <div
+                                class="absolute -left-[5px] md:left-auto md:-right-[9px] top-1 w-4 h-4 bg-white border-4 border-punch-red-500 rounded-full">
+                            </div>
+                            <h3 class="text-2xl font-semibold mb-2 text-oxford-navy-950">Advanced Facial Expressions
+                            </h3>
+                            <p class="text-oxford-navy-700">Moving beyond eyes to a full mouth and emotional expressions
+                                for
+                                more personality.</p>
+                        </div>
+                    </div>
+
+                    <!-- Roadmap Item 2 -->
+                    <div class="roadmap-item flex md:grid md:grid-cols-2 gap-8 mb-12">
+                        <div class="flex-shrink-0 md:flex md:justify-end md:order-2 md:text-right">
+                            <span
+                                class="inline-block px-4 py-1 bg-oxford-navy-100 text-oxford-navy-700 rounded-full font-semibold text-sm">In
+                                Progress</span>
+                        </div>
+                        <div
+                            class="pl-8 md:pl-8 relative md:text-right border-l-2 border-oxford-navy-400 md:border-l-0 md:border-r-2 md:border-oxford-navy-400 md:order-1">
+                            <div
+                                class="absolute -left-[5px] md:left-auto md:-right-[5px] top-1 w-4 h-4 bg-white border-4 border-oxford-navy-400 rounded-full">
+                            </div>
+                            <h3 class="text-2xl font-semibold mb-2 text-oxford-navy-950">3D Printed Body Design</h3>
+                            <p class="text-oxford-navy-700">Designing and printing a new, polished, and durable body to
+                                replace
+                                the sunboard prototype.</p>
+                        </div>
+                    </div>
+
+                    <!-- Roadmap Item 3 -->
+                    <div class="roadmap-item flex md:grid md:grid-cols-2 gap-8 mb-12">
+                        <div class="flex-shrink-0 md:flex md:justify-end">
+                            <span
+                                class="inline-block px-4 py-1 bg-oxford-navy-100 text-oxford-navy-700 rounded-full font-semibold text-sm">Planned</span>
+                        </div>
+                        <div
+                            class="pl-8 md:pl-0 md:pr-8 relative md:text-left border-l-2 border-oxford-navy-400 md:border-none">
+                            <div
+                                class="absolute -left-[5px] md:left-auto md:-right-[9px] top-1 w-4 h-4 bg-white border-4 border-oxford-navy-400 rounded-full">
+                            </div>
+                            <h3 class="text-2xl font-semibold mb-2 text-oxford-navy-950">Voice & Mobility</h3>
+                            <p class="text-oxford-navy-700">The long-term dream: adding a voice module for commands and
+                                simple
+                                motors for reactive movement.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+          ========================================
+          8. The Future of Shiro (Contact)
+          ========================================
+        -->
+        <section id="contact" class="py-24 md:py-40 bg-oxford-navy-50 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-center">
+
+                    <!-- Text Content -->
+                    <div class="future-text">
+                        <span class="text-punch-red-500 font-semibold">Concept by Gemini AI</span>
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mt-2 text-oxford-navy-950">
+                            The Future of Shiro.
+                        </h2>
+                        <p class="text-lg md:text-xl text-oxford-navy-700 mt-6 mb-8">
+                            This is a conceptual render developed with Gemini AI, imagining the next evolution of Shiro.
+                            It features a polished 3D-printed body, advanced facial expressions, and a more integrated,
+                            seamless design.
+                        </p>
+                        <p class="text-md text-oxford-navy-700 font-semibold mb-4">Follow me to stay updated on the next
+                            version of Shiro and upcoming upgrades!</p>
+
+
+                        <!-- Original Form - Un-commented -->
+                        <div class="follow-me-section text-center">
+                            <div class="social-icons flex gap-5 mt-3 ">
+                                <!-- GitHub -->
+                                <a href="https://github.com/pstarz7" target="_blank" class="social-icon">
+                                    <img src="https://img.icons8.com/ios-filled/50/000000/github.png" alt="GitHub"
+                                        class="w-6 h-6">
+                                </a>
+
+                                <!-- LinkedIn -->
+                                <a href="https://www.linkedin.com/in/papu-badatya-759767254/" target="_blank"
+                                    class="social-icon">
+                                    <img src="https://img.icons8.com/ios-filled/50/000000/linkedin.png" alt="LinkedIn"
+                                        class="w-6 h-6">
+                                </a>
+
+                                <!-- X (Twitter) -->
+                                <a href="https://x.com/_pstarz" target="_blank" class="social-icon">
+                                    <img src="https://img.icons8.com/ios-filled/50/000000/twitter.png" alt="Twitter"
+                                        class="w-6 h-6">
+                                </a>
+
+                                <!-- Instagram -->
+                                <!-- <a href="https://www.instagram.com/_pstarz/" target="_blank" class="social-icon">
+            <img src="https://img.icons8.com/ios-filled/50/000000/instagram-new.png" alt="Instagram" class="w-6 h-6">
+        </a> -->
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <!-- Image Content -->
+                    <div class="future-visual bg-oxford-navy-100 p-8 rounded-2xl shadow-lg">
+                        <img src="/last-img.png" alt="Future concept design of Shiro developed by Gemini AI"
+                            class="w-full h-auto rounded-lg">
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- 
+      ========================================
+      Footer
+      ========================================
+    -->
+    <footer class="bg-oxford-navy-900 text-oxford-navy-300 border-t border-oxford-navy-700">
+        <div class="container mx-auto px-6 py-8 text-center text-sm">
+            <p>&copy; Shiro Project made by PSTARZ. 2025 All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- 
+      ========================================
+      JavaScript (GSAP & Swiper)
+      ========================================
+    -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Register GSAP Plugins
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- 1. Header Scroll Effect ---
+            const header = document.getElementById('header');
+            ScrollTrigger.create({
+                start: 'top -80',
+                onUpdate: (self) => {
+                    if (self.direction === 1) { // Scrolling Down
+                        header.classList.add('bg-white/80', 'shadow-md', 'backdrop-blur-lg');
+                    } else { // Scrolling Up
+                        if (self.scroll() < 100) {
+                            header.classList.remove('bg-white/80', 'shadow-md', 'backdrop-blur-lg');
+                        }
+
+                    }
+                }
+            });
+
+            // --- 2. Hero Section Animations ---
+            gsap.from('.hero-content', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                delay: 0.2,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.hero-image', {
+                opacity: 0,
+                scale: 0.9,
+                duration: 1.2,
+                delay: 0.5,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.hero-scroll', {
+                opacity: 0,
+                y: -20,
+                duration: 1,
+                delay: 1.5,
+                ease: 'power1.out'
+            });
+
+            // --- 3. About Section Animation ---
+            gsap.from('.about-content', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.about-content',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // --- 4. Journey Phases Animations ---
+            gsap.utils.toArray('.journey-phase').forEach(phase => {
+                const visual = phase.querySelector('.phase-visual');
+                const text = phase.querySelector('.phase-text');
+
+                // Animate Visual
+                gsap.from(visual, {
+                    opacity: 0,
+                    scale: 0.9,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: phase,
+                        start: 'top 80%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+
+                // Animate Text
+                gsap.from(text, {
+                    opacity: 0,
+                    y: 50,
+                    duration: 1,
+                    delay: 0.2, // Stagger text from visual
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: phase,
+                        start: 'top 80%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+
+            // --- 5. Features Section Animation ---
+            gsap.from('.feature-card', {
+                opacity: 0,
+                y: 50,
+                scale: 0.95,
+                duration: 0.8,
+                stagger: 0.15,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.feature-card',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // --- 5.5 Web Note Bar Animation ---
+            gsap.from('.web-note-bar', {
+                opacity: 0,
+                y: 50,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.web-note-bar',
+                    start: 'top 90%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // --- 6. Circuit/Code Section Animation ---
+            gsap.from('.circuit-text', {
+                opacity: 0,
+                x: -50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.circuit-text',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+            gsap.from('.circuit-visual', {
+                opacity: 0,
+                scale: 0.9,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.circuit-visual',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+            // --- 7. Swiper.js Gallery Initialization ---
+            const swiper = new Swiper('.swiper', {
+                loop: true,
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: 1.2,
+                spaceBetween: 20,
+
+                // Pagination
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+
+                // Navigation
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+
+                // Responsive breakpoints
+                breakpoints: {
+                    // when window width is >= 768px
+                    768: {
+                        slidesPerView: 2,
+                        spaceBetween: 30
+                    },
+                    // when window width is >= 1024px
+                    1024: {
+                        slidesPerView: 3,
+                        spaceBetween: 30
+                    }
+                }
+            });
+
+            // --- 8. Roadmap Animation ---
+            gsap.utils.toArray('.roadmap-item').forEach(item => {
+                gsap.from(item, {
+                    opacity: 0,
+                    y: 50,
+                    duration: 0.8,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top 90%',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+
+            // --- 9. Future/Contact Section Animation ---
+            gsap.from('.future-text', {
+                opacity: 0,
+                x: -50,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.future-text',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+            gsap.from('.future-visual', {
+                opacity: 0,
+                scale: 0.9,
+                duration: 1,
+                scrollTrigger: {
+                    trigger: '.future-visual',
+                    start: 'top 85%',
+                    toggleActions: 'play none none none'
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
